@@ -1,0 +1,26 @@
+services:
+  api:
+    ports: !override ["127.0.0.1:18110:8000"]
+    command: ["sh", "-c", "alembic upgrade head && uvicorn praxis_api.main:app --host 0.0.0.0 --port 8000"]
+  gitea:
+    image: gitea/gitea:1.26.4
+    environment:
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__service__DISABLE_REGISTRATION: "true"
+      GITEA__server__ROOT_URL: http://gitea:3000/
+      GITEA__server__SSH_PORT: "2222"
+      GITEA_PASSWORD: ${PRAXIS_REALTOOL_PASSWORD:?required}
+    volumes: ["realtool-gitea:/data"]
+    ports: ["127.0.0.1:18300:3000"]
+  bridge:
+    image: praxis-paper:20261001
+    environment:
+      GITEA_PASSWORD: ${PRAXIS_REALTOOL_PASSWORD:?required}
+    volumes:
+      - ../scripts/realtool_bridge.py:/app/realtool_bridge.py:ro
+      - ../artifacts/realtool-private:/evidence
+    command: ["uvicorn", "realtool_bridge:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["127.0.0.1:18301:8000"]
+volumes:
+  realtool-gitea:

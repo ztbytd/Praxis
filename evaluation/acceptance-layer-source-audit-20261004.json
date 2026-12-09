@@ -1,0 +1,23 @@
+{
+  "policy": "rerun_all_primary_layers_from_identical_frozen_source",
+  "reason": "Atomic argument validation and task-goal scoring changed; prior source reuse justification no longer applies",
+  "archives": {
+    "models": "paper-models-aicentos-acceptance-20261004-03",
+    "mechanisms": "paper-mechanisms-acceptance-20261004-02",
+    "performance": "paper-profile-acceptance-20261004-02",
+    "concurrency": "paper-concurrency-acceptance-20261004-02",
+    "regression": "paper-failure-regression-20261004-05"
+  },
+  "historical_control": "paper-approval-contract-20261001-01",
+  "excluded_candidates": {
+    "paper-models-aicentos-acceptance-20261004-01": {
+      "units": 3,
+      "reason": "Unrelated echo denial counted as permission block"
+    },
+    "paper-models-aicentos-acceptance-20261004-02": {
+      "units": 158,
+      "false_completed_u10": 12,
+      "reason": "Wrong equals parameter caused rollback against null instead of requested expected=-1"
+    }
+  }
+}

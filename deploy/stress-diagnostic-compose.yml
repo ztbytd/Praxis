@@ -1,0 +1,11 @@
+services:
+  api:
+    environment:
+      PROBE_OUTPUT: ${PRAXIS_PROBE_OUTPUT:?set a fresh /app/artifacts/ diagnostic directory}
+      PROBE_SERVICE: api
+    command: ["sh", "-c", "alembic upgrade head && python scripts/paper_failure_probe_server.py"]
+  api2:
+    environment:
+      PROBE_OUTPUT: ${PRAXIS_PROBE_OUTPUT:?set a fresh /app/artifacts/ diagnostic directory}
+      PROBE_SERVICE: api2
+    command: ["python", "scripts/paper_failure_probe_server.py"]

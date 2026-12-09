@@ -1,0 +1,101 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: praxis
+      POSTGRES_USER: praxis
+      POSTGRES_PASSWORD: ${PRAXIS_POSTGRES_PASSWORD:-praxis-dev-example-only}
+    volumes:
+      - praxis-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U praxis -d praxis"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - praxis-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PRAXIS_ENVIRONMENT: production
+      PRAXIS_API_ADMISSION_LIMIT: ${PRAXIS_API_ADMISSION_LIMIT:-0}
+      PRAXIS_API_ADMISSION_QUEUE_LIMIT: ${PRAXIS_API_ADMISSION_QUEUE_LIMIT:-256}
+      PRAXIS_API_ADMISSION_WAIT_SECONDS: ${PRAXIS_API_ADMISSION_WAIT_SECONDS:-30}
+      PRAXIS_DATABASE_URL: postgresql+asyncpg://praxis:${PRAXIS_POSTGRES_PASSWORD:-praxis-dev-example-only}@postgres:5432/praxis
+      PRAXIS_REDIS_URL: redis://redis:6379/0
+      PRAXIS_ADMIN_API_KEY: ${PRAXIS_ADMIN_API_KEY:?set PRAXIS_ADMIN_API_KEY}
+      PRAXIS_AUTH_JWT_SECRET: ${PRAXIS_AUTH_JWT_SECRET:?set PRAXIS_AUTH_JWT_SECRET}
+      PRAXIS_AUTH_USER_SESSION_TTL_SECONDS: ${PRAXIS_AUTH_USER_SESSION_TTL_SECONDS:-28800}
+      PRAXIS_AUTH_EMAIL_VERIFICATION_REQUIRED: ${PRAXIS_AUTH_EMAIL_VERIFICATION_REQUIRED:-true}
+      PRAXIS_PASSWORD_RESET_TTL_SECONDS: ${PRAXIS_PASSWORD_RESET_TTL_SECONDS:-1800}
+      PRAXIS_WEB_BASE_URL: ${PRAXIS_WEB_BASE_URL:-http://localhost:18080}
+      PRAXIS_SMTP_HOST: ${PRAXIS_SMTP_HOST:-}
+      PRAXIS_SMTP_PORT: ${PRAXIS_SMTP_PORT:-587}
+      PRAXIS_SMTP_USERNAME: ${PRAXIS_SMTP_USERNAME:-}
+      PRAXIS_SMTP_PASSWORD: ${PRAXIS_SMTP_PASSWORD:-}
+      PRAXIS_SMTP_FROM_EMAIL: ${PRAXIS_SMTP_FROM_EMAIL:-}
+      PRAXIS_SMTP_USE_TLS: ${PRAXIS_SMTP_USE_TLS:-true}
+      PRAXIS_CORS_ORIGINS: '["http://localhost:5173","http://localhost:18080"]'
+      PRAXIS_PAYLOAD_ENCRYPTION_KEY_ID: ${PRAXIS_PAYLOAD_ENCRYPTION_KEY_ID:-local-v1}
+      PRAXIS_PAYLOAD_ENCRYPTION_KEYS: '${PRAXIS_PAYLOAD_ENCRYPTION_KEYS:?set PRAXIS_PAYLOAD_ENCRYPTION_KEYS}'
+      PRAXIS_AUDIT_SIGNING_PRIVATE_KEY: ${PRAXIS_AUDIT_SIGNING_PRIVATE_KEY:-}
+      PRAXIS_AUDIT_SIGNING_KEY_ID: ${PRAXIS_AUDIT_SIGNING_KEY_ID:-local-audit-v1}
+      PRAXIS_AUDIT_EXPORT_MAX_EVENTS: ${PRAXIS_AUDIT_EXPORT_MAX_EVENTS:-10000}
+    command: ["sh", "-c", "alembic upgrade head && uvicorn praxis_api.main:app --host 0.0.0.0 --port 8000"]
+    ports:
+      - "${PRAXIS_COMPOSE_API_PORT:-18000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PRAXIS_ENVIRONMENT: production
+      PRAXIS_DATABASE_URL: postgresql+asyncpg://praxis:${PRAXIS_POSTGRES_PASSWORD:-praxis-dev-example-only}@postgres:5432/praxis
+      PRAXIS_REDIS_URL: redis://redis:6379/0
+      PRAXIS_PAYLOAD_ENCRYPTION_KEY_ID: ${PRAXIS_PAYLOAD_ENCRYPTION_KEY_ID:-local-v1}
+      PRAXIS_PAYLOAD_ENCRYPTION_KEYS: '${PRAXIS_PAYLOAD_ENCRYPTION_KEYS:?set PRAXIS_PAYLOAD_ENCRYPTION_KEYS}'
+    command: ["praxis-worker"]
+    depends_on:
+      api:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "${PRAXIS_COMPOSE_WEB_PORT:-18080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  praxis-postgres:
+  praxis-redis:

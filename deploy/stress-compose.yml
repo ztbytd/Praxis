@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    cpus: 2
+    mem_limit: 2g
+    environment:
+      POSTGRES_DB: praxis_stress
+      POSTGRES_USER: praxis
+      POSTGRES_PASSWORD: isolated-stress-only
+    command: ["postgres", "-c", "log_lock_waits=on", "-c", "deadlock_timeout=100ms"]
+    volumes: ["stress-postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U praxis -d praxis_stress"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7.4-alpine
+    cpus: 0.25
+    mem_limit: 128m
+  api: &api
+    image: praxis-paper:20261001
+    cpus: 1
+    mem_limit: 1g
+    environment: &environment
+      PRAXIS_ENVIRONMENT: production
+      PRAXIS_DATABASE_URL: postgresql+asyncpg://praxis:isolated-stress-only@postgres:5432/praxis_stress
+      PRAXIS_REDIS_URL: redis://redis:6379/0
+      PRAXIS_ADMIN_API_KEY: ${PRAXIS_STRESS_ADMIN_KEY:?required}
+      PRAXIS_AUTH_JWT_SECRET: ${PRAXIS_STRESS_JWT_SECRET:?required}
+      PRAXIS_PAYLOAD_ENCRYPTION_KEY_ID: stress-v1
+      PRAXIS_PAYLOAD_ENCRYPTION_KEYS: ${PRAXIS_STRESS_ENCRYPTION_KEYS:?required}
+      PRAXIS_WORKSPACE_CALLS_PER_MINUTE: 1000000
+      PRAXIS_PRINCIPAL_CALLS_PER_MINUTE: 1000000
+      PRAXIS_TOOL_CALLS_PER_MINUTE: 1000000
+      PYTHONPATH: /app/apps/evaluation:/app/apps/api:/app/apps/worker:/app/packages/praxis_core:/app/scripts
+    volumes:
+      - ../apps:/app/apps:ro
+      - ../packages:/app/packages:ro
+      - ../scripts:/app/scripts:ro
+      - ../evaluation:/app/evaluation:ro
+      - ../deploy:/app/deploy:ro
+      - ../tests:/app/tests:ro
+      - ../docs:/app/docs:ro
+      - ../artifacts:/app/artifacts
+    command: ["sh", "-c", "alembic upgrade head && uvicorn praxis_evaluation.lab_service:app --host 0.0.0.0 --port 8000 --no-access-log"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api2:
+    <<: *api
+    command: ["uvicorn", "praxis_evaluation.lab_service:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    depends_on:
+      api: {condition: service_healthy}
+  runner:
+    <<: *api
+    cpus: 2
+    mem_limit: 2g
+    command: ["sleep", "infinity"]
+    healthcheck: {disable: true}
+    depends_on:
+      api2: {condition: service_healthy}
+volumes:
+  stress-postgres:

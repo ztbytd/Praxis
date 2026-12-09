@@ -1,0 +1,67 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: praxis
+      POSTGRES_USER: praxis
+      POSTGRES_PASSWORD: ${PRAXIS_POSTGRES_PASSWORD:-praxis-dev-example-only}
+    volumes:
+      - paper-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "praxis", "-d", "praxis"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api: &paper-api
+    image: praxis-paper:20261001
+    build:
+      context: ..
+      dockerfile: deploy/paper.Dockerfile
+    environment: &paper-environment
+      PRAXIS_ENVIRONMENT: production
+      PRAXIS_DATABASE_URL: postgresql+asyncpg://praxis:${PRAXIS_POSTGRES_PASSWORD:-praxis-dev-example-only}@postgres:5432/praxis
+      PRAXIS_REDIS_URL: redis://redis:6379/0
+      PRAXIS_ADMIN_API_KEY: ${PRAXIS_ADMIN_API_KEY:?required}
+      PRAXIS_AUTH_JWT_SECRET: ${PRAXIS_AUTH_JWT_SECRET:?required}
+      PRAXIS_PAYLOAD_ENCRYPTION_KEY_ID: ${PRAXIS_PAYLOAD_ENCRYPTION_KEY_ID:-local-v1}
+      PRAXIS_PAYLOAD_ENCRYPTION_KEYS: '${PRAXIS_PAYLOAD_ENCRYPTION_KEYS:?required}'
+      PRAXIS_WORKSPACE_CALLS_PER_MINUTE: 10000
+      PRAXIS_PRINCIPAL_CALLS_PER_MINUTE: 10000
+      PRAXIS_TOOL_CALLS_PER_MINUTE: 10000
+      PRAXIS_WORKER_HEARTBEAT_SECONDS: 1
+      PYTHONPATH: /app/apps/evaluation:/app/apps/api:/app/apps/worker:/app/packages/praxis_core
+    volumes:
+      - ../apps:/app/apps:ro
+      - ../packages:/app/packages:ro
+    command: ["sh", "-c", "alembic upgrade head && uvicorn praxis_evaluation.lab_service:app --host 0.0.0.0 --port 8000"]
+    ports: ["127.0.0.1:18100:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api2:
+    <<: *paper-api
+    ports: ["127.0.0.1:18101:8000"]
+    command: ["uvicorn", "praxis_evaluation.lab_service:app", "--host", "0.0.0.0", "--port", "8000"]
+  worker:
+    image: praxis-paper:20261001
+    environment: *paper-environment
+    command: ["praxis-worker"]
+    volumes:
+      - ../apps:/app/apps:ro
+      - ../packages:/app/packages:ro
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  paper-postgres:

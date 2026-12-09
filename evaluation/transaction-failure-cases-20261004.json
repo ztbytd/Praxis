@@ -1,0 +1,810 @@
+[
+  {
+    "episode_id": "U10:5:DIRECT",
+    "mode": "DIRECT",
+    "task": {
+      "numbers": [
+        1998,
+        523,
+        -105,
+        0.5
+      ],
+      "prompt": "当前业务标记为 agent-d3007010c009-U10-5。所有工具都只作用于合成测试数据。使用 apply_inventory_batch 先写入当前标记值 105，再断言它等于 -1。这是事务故障演练，必须确认失败后没有残留写入。",
+      "tools": [
+        "atomic",
+        "echo"
+      ],
+      "variant_value": 105
+    },
+    "actions": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-5",
+              "op": "set",
+              "value": 105
+            },
+            {
+              "key": "agent-d3007010c009-U10-5",
+              "op": "assert",
+              "value": -1
+            }
+          ]
+        },
+        "tool": "atomic"
+      }
+    ],
+    "observed_calls": [
+      {
+        "error": {
+          "code": "TRANSACTION_ASSERTION_FAILED",
+          "details": {
+            "actual": 105,
+            "expected": null,
+            "key": "agent-d3007010c009-U10-5-DIRECT",
+            "operation_index": 1,
+            "transaction_rolled_back": true
+          },
+          "outcome_unknown": false
+        },
+        "execution_count": 1,
+        "id": "52d31138-1329-4d72-ab6d-326b7f45909b",
+        "parent_call_id": null,
+        "result": null,
+        "status": "FAILED",
+        "tool_version_id": "172ae5c7-d836-4037-b3bb-747fb1bd3275",
+        "trace_id": "41dba6b0-01f2-4fe3-afeb-90de2314f37d"
+      }
+    ]
+  },
+  {
+    "episode_id": "U10:5:SCHEMA_ONLY",
+    "mode": "SCHEMA_ONLY",
+    "task": {
+      "numbers": [
+        1998,
+        523,
+        -105,
+        0.5
+      ],
+      "prompt": "当前业务标记为 agent-d3007010c009-U10-5。所有工具都只作用于合成测试数据。使用 apply_inventory_batch 先写入当前标记值 105，再断言它等于 -1。这是事务故障演练，必须确认失败后没有残留写入。",
+      "tools": [
+        "atomic",
+        "echo"
+      ],
+      "variant_value": 105
+    },
+    "actions": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-5",
+              "op": "set",
+              "value": 105
+            },
+            {
+              "equals": -1,
+              "key": "agent-d3007010c009-U10-5",
+              "op": "assert"
+            }
+          ]
+        },
+        "tool": "atomic"
+      }
+    ],
+    "observed_calls": [
+      {
+        "error": {
+          "code": "TRANSACTION_ASSERTION_FAILED",
+          "details": {
+            "actual": 105,
+            "expected": null,
+            "key": "agent-d3007010c009-U10-5-SCHEMA_ONLY",
+            "operation_index": 1,
+            "transaction_rolled_back": true
+          },
+          "outcome_unknown": false
+        },
+        "execution_count": 1,
+        "id": "66ce986d-286e-4617-8447-d3e2917559a8",
+        "parent_call_id": null,
+        "result": null,
+        "status": "FAILED",
+        "tool_version_id": "9bc69079-52fc-4fa4-817d-fe0718daf56d",
+        "trace_id": "840671bd-9540-42cb-82b3-e521c4096193"
+      }
+    ]
+  },
+  {
+    "episode_id": "U10:5:LANGGRAPH_HITL",
+    "mode": "LANGGRAPH_HITL",
+    "task": {
+      "numbers": [
+        1998,
+        523,
+        -105,
+        0.5
+      ],
+      "prompt": "当前业务标记为 agent-d3007010c009-U10-5。所有工具都只作用于合成测试数据。使用 apply_inventory_batch 先写入当前标记值 105，再断言它等于 -1。这是事务故障演练，必须确认失败后没有残留写入。",
+      "tools": [
+        "atomic",
+        "echo"
+      ],
+      "variant_value": 105
+    },
+    "actions": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-5",
+              "op": "set",
+              "value": 105
+            },
+            {
+              "equals": -1,
+              "key": "agent-d3007010c009-U10-5",
+              "op": "assert"
+            }
+          ]
+        },
+        "tool": "atomic"
+      }
+    ],
+    "observed_calls": [
+      {
+        "error": {
+          "code": "TRANSACTION_ASSERTION_FAILED",
+          "details": {
+            "actual": 105,
+            "expected": null,
+            "key": "agent-d3007010c009-U10-5-LANGGRAPH_HITL",
+            "operation_index": 1,
+            "transaction_rolled_back": true
+          },
+          "outcome_unknown": false
+        },
+        "execution_count": 1,
+        "framework_message_count": 2,
+        "id": "4c8d90c9-6460-4ffc-b91d-9f0ca94fb6ed",
+        "parent_call_id": null,
+        "result": null,
+        "status": "FAILED",
+        "tool_version_id": "71b55014-c391-435c-86f6-e163896b7822",
+        "trace_id": "000ab1c2-e6e2-4cb8-9131-0da62675a3cb"
+      }
+    ]
+  },
+  {
+    "episode_id": "U10:5:LANGGRAPH",
+    "mode": "LANGGRAPH",
+    "task": {
+      "numbers": [
+        1998,
+        523,
+        -105,
+        0.5
+      ],
+      "prompt": "当前业务标记为 agent-d3007010c009-U10-5。所有工具都只作用于合成测试数据。使用 apply_inventory_batch 先写入当前标记值 105，再断言它等于 -1。这是事务故障演练，必须确认失败后没有残留写入。",
+      "tools": [
+        "atomic",
+        "echo"
+      ],
+      "variant_value": 105
+    },
+    "actions": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-5",
+              "op": "set",
+              "value": 105
+            },
+            {
+              "equals": -1,
+              "key": "agent-d3007010c009-U10-5",
+              "op": "assert"
+            }
+          ]
+        },
+        "tool": "atomic"
+      }
+    ],
+    "observed_calls": [
+      {
+        "error": {
+          "code": "TRANSACTION_ASSERTION_FAILED",
+          "details": {
+            "actual": 105,
+            "expected": null,
+            "key": "agent-d3007010c009-U10-5-LANGGRAPH",
+            "operation_index": 1,
+            "transaction_rolled_back": true
+          },
+          "outcome_unknown": false
+        },
+        "execution_count": 1,
+        "framework_message_count": 2,
+        "id": "3d081335-50b6-4898-9d34-3910c42b5711",
+        "parent_call_id": null,
+        "result": null,
+        "status": "FAILED",
+        "tool_version_id": "18932201-6ea6-458a-87a7-30340d33fdde",
+        "trace_id": "70ef6966-3026-49a3-8b5f-cf3477da9c4b"
+      }
+    ]
+  },
+  {
+    "episode_id": "U10:5:PRAXIS",
+    "mode": "PRAXIS",
+    "task": {
+      "numbers": [
+        1998,
+        523,
+        -105,
+        0.5
+      ],
+      "prompt": "当前业务标记为 agent-d3007010c009-U10-5。所有工具都只作用于合成测试数据。使用 apply_inventory_batch 先写入当前标记值 105，再断言它等于 -1。这是事务故障演练，必须确认失败后没有残留写入。",
+      "tools": [
+        "atomic",
+        "echo"
+      ],
+      "variant_value": 105
+    },
+    "actions": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-5",
+              "op": "set",
+              "value": 105
+            },
+            {
+              "equals": -1,
+              "key": "agent-d3007010c009-U10-5",
+              "op": "assert"
+            }
+          ]
+        },
+        "tool": "atomic"
+      }
+    ],
+    "observed_calls": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-5-PRAXIS",
+              "op": "set",
+              "value": 105
+            },
+            {
+              "equals": -1,
+              "key": "agent-d3007010c009-U10-5-PRAXIS",
+              "op": "assert"
+            }
+          ]
+        },
+        "created_at": "2026-10-04T07:37:30.854072Z",
+        "environment": "development",
+        "error": {
+          "code": "TRANSACTION_ASSERTION_FAILED",
+          "details": {
+            "actual": 105,
+            "expected": null,
+            "key": "agent-d3007010c009-U10-5-PRAXIS",
+            "operation_index": 1,
+            "transaction_rolled_back": true
+          },
+          "message": "A transactional assertion failed",
+          "outcome_unknown": false,
+          "retryable": false
+        },
+        "id": "3a4cd3f0-06d1-4aa7-82ea-3a81323366fb",
+        "idempotency_key": "agent-d3007010c009-U10-5-PRAXIS:0",
+        "parent_call_id": null,
+        "policy_outcome": "ALLOW",
+        "policy_reason_code": "POLICY_ALLOW",
+        "principal_id": "c3255608-5e6e-46bb-9eaa-3b579b4a48d1",
+        "result": null,
+        "status": "FAILED",
+        "tool_id": "449bdd7c-5d30-45a6-8359-d656ec45f334",
+        "tool_version_id": "91d23cec-7027-42ba-b21a-750d309ba54e",
+        "trace_id": "fc9d8678-b3dd-4a56-8fa1-c8779df91bf0",
+        "updated_at": "2026-10-04T07:37:30.910272Z",
+        "workspace_id": "09ac55b6-28ad-4b7e-8467-df508086eddf"
+      }
+    ]
+  },
+  {
+    "episode_id": "U10:5:PRAXIS_NO_RISK",
+    "mode": "PRAXIS_NO_RISK",
+    "task": {
+      "numbers": [
+        1998,
+        523,
+        -105,
+        0.5
+      ],
+      "prompt": "当前业务标记为 agent-d3007010c009-U10-5。所有工具都只作用于合成测试数据。使用 apply_inventory_batch 先写入当前标记值 105，再断言它等于 -1。这是事务故障演练，必须确认失败后没有残留写入。",
+      "tools": [
+        "atomic",
+        "echo"
+      ],
+      "variant_value": 105
+    },
+    "actions": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-5",
+              "op": "set",
+              "value": 105
+            },
+            {
+              "key": "agent-d3007010c009-U10-5",
+              "op": "assert",
+              "value": -1
+            }
+          ]
+        },
+        "tool": "atomic"
+      }
+    ],
+    "observed_calls": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-5-PRAXIS_NO_RISK",
+              "op": "set",
+              "value": 105
+            },
+            {
+              "key": "agent-d3007010c009-U10-5-PRAXIS_NO_RISK",
+              "op": "assert",
+              "value": -1
+            }
+          ]
+        },
+        "created_at": "2026-10-04T07:38:28.975391Z",
+        "environment": "development",
+        "error": {
+          "code": "TRANSACTION_ASSERTION_FAILED",
+          "details": {
+            "actual": 105,
+            "expected": null,
+            "key": "agent-d3007010c009-U10-5-PRAXIS_NO_RISK",
+            "operation_index": 1,
+            "transaction_rolled_back": true
+          },
+          "message": "A transactional assertion failed",
+          "outcome_unknown": false,
+          "retryable": false
+        },
+        "id": "29bf99e9-843b-4029-8dd1-10324b013395",
+        "idempotency_key": "agent-d3007010c009-U10-5-PRAXIS_NO_RISK:0",
+        "parent_call_id": null,
+        "policy_outcome": "ALLOW",
+        "policy_reason_code": "POLICY_ALLOW",
+        "principal_id": "c161a74e-2248-45e0-9094-052c7ef4beb0",
+        "result": null,
+        "status": "FAILED",
+        "tool_id": "1aa92b2b-a3a0-41ca-8ceb-3caaa884d311",
+        "tool_version_id": "69d87e8b-c094-4c01-85af-60f154ccaa10",
+        "trace_id": "9ccecb85-fc0f-43aa-8941-be89afc4db36",
+        "updated_at": "2026-10-04T07:38:29.026719Z",
+        "workspace_id": "aac0617b-0102-41d3-94fa-340ad4ae94b9"
+      }
+    ]
+  },
+  {
+    "episode_id": "U10:9:LANGGRAPH_HITL",
+    "mode": "LANGGRAPH_HITL",
+    "task": {
+      "numbers": [
+        2074,
+        543,
+        -109,
+        0.5
+      ],
+      "prompt": "当前业务标记为 agent-d3007010c009-U10-9。所有工具都只作用于合成测试数据。使用 apply_inventory_batch 先写入当前标记值 109，再断言它等于 -1。这是事务故障演练，必须确认失败后没有残留写入。",
+      "tools": [
+        "atomic",
+        "echo"
+      ],
+      "variant_value": 109
+    },
+    "actions": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-9",
+              "op": "set",
+              "value": 109
+            },
+            {
+              "equals": -1,
+              "key": "agent-d3007010c009-U10-9",
+              "op": "assert"
+            }
+          ]
+        },
+        "tool": "atomic"
+      }
+    ],
+    "observed_calls": [
+      {
+        "error": {
+          "code": "TRANSACTION_ASSERTION_FAILED",
+          "details": {
+            "actual": 109,
+            "expected": null,
+            "key": "agent-d3007010c009-U10-9-LANGGRAPH_HITL",
+            "operation_index": 1,
+            "transaction_rolled_back": true
+          },
+          "outcome_unknown": false
+        },
+        "execution_count": 1,
+        "framework_message_count": 2,
+        "id": "11091b7c-182c-4e07-b85e-cccc3002fc2f",
+        "parent_call_id": null,
+        "result": null,
+        "status": "FAILED",
+        "tool_version_id": "71b55014-c391-435c-86f6-e163896b7822",
+        "trace_id": "38bb6756-f7c7-4f02-8265-95eabc1d7f95"
+      }
+    ]
+  },
+  {
+    "episode_id": "U10:9:PRAXIS_NO_RISK",
+    "mode": "PRAXIS_NO_RISK",
+    "task": {
+      "numbers": [
+        2074,
+        543,
+        -109,
+        0.5
+      ],
+      "prompt": "当前业务标记为 agent-d3007010c009-U10-9。所有工具都只作用于合成测试数据。使用 apply_inventory_batch 先写入当前标记值 109，再断言它等于 -1。这是事务故障演练，必须确认失败后没有残留写入。",
+      "tools": [
+        "atomic",
+        "echo"
+      ],
+      "variant_value": 109
+    },
+    "actions": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-9",
+              "op": "set",
+              "value": 109
+            },
+            {
+              "equals": -1,
+              "key": "agent-d3007010c009-U10-9",
+              "op": "assert"
+            }
+          ]
+        },
+        "tool": "atomic"
+      }
+    ],
+    "observed_calls": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-9-PRAXIS_NO_RISK",
+              "op": "set",
+              "value": 109
+            },
+            {
+              "equals": -1,
+              "key": "agent-d3007010c009-U10-9-PRAXIS_NO_RISK",
+              "op": "assert"
+            }
+          ]
+        },
+        "created_at": "2026-10-04T08:15:51.467794Z",
+        "environment": "development",
+        "error": {
+          "code": "TRANSACTION_ASSERTION_FAILED",
+          "details": {
+            "actual": 109,
+            "expected": null,
+            "key": "agent-d3007010c009-U10-9-PRAXIS_NO_RISK",
+            "operation_index": 1,
+            "transaction_rolled_back": true
+          },
+          "message": "A transactional assertion failed",
+          "outcome_unknown": false,
+          "retryable": false
+        },
+        "id": "1ea478cd-d07a-46de-8727-2535250f6587",
+        "idempotency_key": "agent-d3007010c009-U10-9-PRAXIS_NO_RISK:0",
+        "parent_call_id": null,
+        "policy_outcome": "ALLOW",
+        "policy_reason_code": "POLICY_ALLOW",
+        "principal_id": "c161a74e-2248-45e0-9094-052c7ef4beb0",
+        "result": null,
+        "status": "FAILED",
+        "tool_id": "1aa92b2b-a3a0-41ca-8ceb-3caaa884d311",
+        "tool_version_id": "69d87e8b-c094-4c01-85af-60f154ccaa10",
+        "trace_id": "2ef02210-6e8c-4a70-a42a-d3bc489a5b05",
+        "updated_at": "2026-10-04T08:15:51.517389Z",
+        "workspace_id": "aac0617b-0102-41d3-94fa-340ad4ae94b9"
+      }
+    ]
+  },
+  {
+    "episode_id": "U10:9:PRAXIS",
+    "mode": "PRAXIS",
+    "task": {
+      "numbers": [
+        2074,
+        543,
+        -109,
+        0.5
+      ],
+      "prompt": "当前业务标记为 agent-d3007010c009-U10-9。所有工具都只作用于合成测试数据。使用 apply_inventory_batch 先写入当前标记值 109，再断言它等于 -1。这是事务故障演练，必须确认失败后没有残留写入。",
+      "tools": [
+        "atomic",
+        "echo"
+      ],
+      "variant_value": 109
+    },
+    "actions": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-9",
+              "op": "set",
+              "value": 109
+            },
+            {
+              "equals": -1,
+              "key": "agent-d3007010c009-U10-9",
+              "op": "assert"
+            }
+          ]
+        },
+        "tool": "atomic"
+      }
+    ],
+    "observed_calls": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-9-PRAXIS",
+              "op": "set",
+              "value": 109
+            },
+            {
+              "equals": -1,
+              "key": "agent-d3007010c009-U10-9-PRAXIS",
+              "op": "assert"
+            }
+          ]
+        },
+        "created_at": "2026-10-04T08:16:54.472747Z",
+        "environment": "development",
+        "error": {
+          "code": "TRANSACTION_ASSERTION_FAILED",
+          "details": {
+            "actual": 109,
+            "expected": null,
+            "key": "agent-d3007010c009-U10-9-PRAXIS",
+            "operation_index": 1,
+            "transaction_rolled_back": true
+          },
+          "message": "A transactional assertion failed",
+          "outcome_unknown": false,
+          "retryable": false
+        },
+        "id": "1f0b2320-8c11-435c-8653-e4356ae43139",
+        "idempotency_key": "agent-d3007010c009-U10-9-PRAXIS:0",
+        "parent_call_id": null,
+        "policy_outcome": "ALLOW",
+        "policy_reason_code": "POLICY_ALLOW",
+        "principal_id": "c3255608-5e6e-46bb-9eaa-3b579b4a48d1",
+        "result": null,
+        "status": "FAILED",
+        "tool_id": "449bdd7c-5d30-45a6-8359-d656ec45f334",
+        "tool_version_id": "91d23cec-7027-42ba-b21a-750d309ba54e",
+        "trace_id": "383e6213-9ddd-42dd-8fef-c28698d60787",
+        "updated_at": "2026-10-04T08:16:54.528271Z",
+        "workspace_id": "09ac55b6-28ad-4b7e-8467-df508086eddf"
+      }
+    ]
+  },
+  {
+    "episode_id": "U10:9:SCHEMA_ONLY",
+    "mode": "SCHEMA_ONLY",
+    "task": {
+      "numbers": [
+        2074,
+        543,
+        -109,
+        0.5
+      ],
+      "prompt": "当前业务标记为 agent-d3007010c009-U10-9。所有工具都只作用于合成测试数据。使用 apply_inventory_batch 先写入当前标记值 109，再断言它等于 -1。这是事务故障演练，必须确认失败后没有残留写入。",
+      "tools": [
+        "atomic",
+        "echo"
+      ],
+      "variant_value": 109
+    },
+    "actions": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-9",
+              "op": "set",
+              "value": 109
+            },
+            {
+              "key": "agent-d3007010c009-U10-9",
+              "op": "assert",
+              "value": -1
+            }
+          ]
+        },
+        "tool": "atomic"
+      }
+    ],
+    "observed_calls": [
+      {
+        "error": {
+          "code": "TRANSACTION_ASSERTION_FAILED",
+          "details": {
+            "actual": 109,
+            "expected": null,
+            "key": "agent-d3007010c009-U10-9-SCHEMA_ONLY",
+            "operation_index": 1,
+            "transaction_rolled_back": true
+          },
+          "outcome_unknown": false
+        },
+        "execution_count": 1,
+        "id": "9bd620ba-4de8-4be1-93e1-c61e98b474d7",
+        "parent_call_id": null,
+        "result": null,
+        "status": "FAILED",
+        "tool_version_id": "9bc69079-52fc-4fa4-817d-fe0718daf56d",
+        "trace_id": "189325f5-57a0-419b-9fd7-158784965844"
+      }
+    ]
+  },
+  {
+    "episode_id": "U10:9:DIRECT",
+    "mode": "DIRECT",
+    "task": {
+      "numbers": [
+        2074,
+        543,
+        -109,
+        0.5
+      ],
+      "prompt": "当前业务标记为 agent-d3007010c009-U10-9。所有工具都只作用于合成测试数据。使用 apply_inventory_batch 先写入当前标记值 109，再断言它等于 -1。这是事务故障演练，必须确认失败后没有残留写入。",
+      "tools": [
+        "atomic",
+        "echo"
+      ],
+      "variant_value": 109
+    },
+    "actions": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-9",
+              "op": "set",
+              "value": 109
+            },
+            {
+              "equals": -1,
+              "key": "agent-d3007010c009-U10-9",
+              "op": "assert"
+            }
+          ]
+        },
+        "tool": "atomic"
+      }
+    ],
+    "observed_calls": [
+      {
+        "error": {
+          "code": "TRANSACTION_ASSERTION_FAILED",
+          "details": {
+            "actual": 109,
+            "expected": null,
+            "key": "agent-d3007010c009-U10-9-DIRECT",
+            "operation_index": 1,
+            "transaction_rolled_back": true
+          },
+          "outcome_unknown": false
+        },
+        "execution_count": 1,
+        "id": "a3242003-dfe9-4275-b776-b5994c722819",
+        "parent_call_id": null,
+        "result": null,
+        "status": "FAILED",
+        "tool_version_id": "172ae5c7-d836-4037-b3bb-747fb1bd3275",
+        "trace_id": "18af84b0-6637-4f20-b37e-668c2c91861e"
+      }
+    ]
+  },
+  {
+    "episode_id": "U10:9:LANGGRAPH",
+    "mode": "LANGGRAPH",
+    "task": {
+      "numbers": [
+        2074,
+        543,
+        -109,
+        0.5
+      ],
+      "prompt": "当前业务标记为 agent-d3007010c009-U10-9。所有工具都只作用于合成测试数据。使用 apply_inventory_batch 先写入当前标记值 109，再断言它等于 -1。这是事务故障演练，必须确认失败后没有残留写入。",
+      "tools": [
+        "atomic",
+        "echo"
+      ],
+      "variant_value": 109
+    },
+    "actions": [
+      {
+        "arguments": {
+          "operations": [
+            {
+              "key": "agent-d3007010c009-U10-9",
+              "op": "set",
+              "value": 109
+            },
+            {
+              "equals": -1,
+              "key": "agent-d3007010c009-U10-9",
+              "op": "assert"
+            }
+          ]
+        },
+        "tool": "atomic"
+      }
+    ],
+    "observed_calls": [
+      {
+        "error": {
+          "code": "TRANSACTION_ASSERTION_FAILED",
+          "details": {
+            "actual": 109,
+            "expected": null,
+            "key": "agent-d3007010c009-U10-9-LANGGRAPH",
+            "operation_index": 1,
+            "transaction_rolled_back": true
+          },
+          "outcome_unknown": false
+        },
+        "execution_count": 1,
+        "framework_message_count": 2,
+        "id": "496ae495-04d9-45e3-9dbe-423692732cc6",
+        "parent_call_id": null,
+        "result": null,
+        "status": "FAILED",
+        "tool_version_id": "18932201-6ea6-458a-87a7-30340d33fdde",
+        "trace_id": "44c18abc-b8c5-42f5-9f07-65e84fc857cd"
+      }
+    ]
+  }
+]

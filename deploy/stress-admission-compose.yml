@@ -1,0 +1,13 @@
+# Only the admission setting differs; CPU, memory and DB pool remain unchanged.
+services:
+  api:
+    command: ["sh", "-c", "alembic upgrade head && uvicorn praxis_evaluation.lab_service:app --host 0.0.0.0 --port 8000 --no-access-log --timeout-keep-alive 60"]
+    environment:
+      PRAXIS_API_ADMISSION_LIMIT: ${PRAXIS_ADMISSION_LIMIT:-12}
+  api2:
+    command: ["uvicorn", "praxis_evaluation.lab_service:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--timeout-keep-alive", "60"]
+    environment:
+      PRAXIS_API_ADMISSION_LIMIT: ${PRAXIS_ADMISSION_LIMIT:-12}
+  runner:
+    environment:
+      PRAXIS_API_ADMISSION_LIMIT: ${PRAXIS_ADMISSION_LIMIT:-12}
